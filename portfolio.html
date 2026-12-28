@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Wilfried Guele, étudiant en M1 cybersécurité à Sup de Vinci Paris. DevSecOps, pipelines CI/CD sécurisés, Kubernetes, Wazuh. Recherche une alternance de 24 mois dans toute la France, basé en Île-de-France." />
+    <link rel="icon" href="data:," />
+    <title>Wilfried Guele, DevSecOps et cybersécurité</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fbfbfa;
+        --panel: #f1f1ec;
+        --ink: #171a1e;
+        --muted: #5b636c;
+        --faint: #8a9199;
+        --line: #e0e1dc;
+        --line-strong: #c9cbc4;
+        --accent: #b23c17;
+        --accent-soft: #f7ece6;
+        --grid: rgba(23, 26, 30, 0.045);
+        --nav-bg: rgba(251, 251, 250, 0.92);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121416;
+          --panel: #1a1d20;
+          --ink: #eceee9;
+          --muted: #a6adb5;
+          --faint: #767e87;
+          --line: #2a2e33;
+          --line-strong: #3d434a;
+          --accent: #e07a4a;
+          --accent-soft: #2a2019;
+          --grid: rgba(236, 238, 233, 0.05);
+          --nav-bg: rgba(18, 20, 22, 0.92);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Libre Franklin", -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      ::selection { background: var(--accent); color: #fff; }
+      a { color: inherit; }
+      button { font: inherit; cursor: pointer; min-height: 2.25rem; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .serif-it { font-family: "Newsreader", Georgia, serif; font-style: italic; font-weight: 500; }
+
+      /* ---------- Nav ---------- */
+      header.nav {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--nav-bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        max-width: 1080px; margin: 0 auto; padding: 0 24px;
+        height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      }
+      .nav-name { font-weight: 800; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+      .nav-name span { color: var(--accent); }
+      .nav-links { display: flex; gap: 4px; }
+      .nav-links a {
+        text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500;
+        padding: 8px 10px; border-radius: 6px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .nav-links a:hover { color: var(--ink); }
+      .nav-links a.active { color: var(--accent); }
+      .nav-cta {
+        text-decoration: none; font-size: 0.9rem; font-weight: 600;
+        border: 1px solid var(--ink); border-radius: 999px; padding: 7px 16px;
+        min-height: 36px; display: inline-flex; align-items: center; white-space: nowrap;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .nav-cta:hover { background: var(--ink); color: var(--bg); }
+      @media (max-width: 720px) { .nav-links { display: none; } }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 56px 56px;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-inner { padding-top: 72px; }
+      .hero-meta {
+        display: flex; flex-wrap: wrap; gap: 8px 20px;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--muted);
+        margin-bottom: 34px;
+      }
+      .hero-meta .dot { color: var(--accent); }
+      .availability { display: inline-flex; align-items: center; gap: 8px; }
+      .availability::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%;
+        background: #2e9e5b; flex: none;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+        line-height: 1.04; letter-spacing: -0.025em; font-weight: 800;
+        margin: 0 0 28px; max-width: 15ch; text-wrap: balance;
+      }
+      h1 .serif-it { letter-spacing: -0.01em; color: var(--accent); }
+      .hero-sub { font-size: 1.13rem; color: var(--muted); max-width: 62ch; margin: 0 0 36px; }
+      .hero-sub strong { color: var(--ink); font-weight: 600; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 64px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        text-decoration: none; font-weight: 600; font-size: 0.98rem;
+        padding: 12px 22px; border-radius: 999px; min-height: 44px;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .btn-solid { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+      .btn-solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); }
+      .btn-ghost:hover { border-color: var(--ink); }
+
+      .status-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid var(--line-strong);
+      }
+      .status-cell { padding: 20px 20px 24px 0; }
+      .status-cell + .status-cell { border-left: 1px solid var(--line); padding-left: 20px; }
+      .status-label {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint);
+        margin-bottom: 6px;
+      }
+      .status-value { font-weight: 600; font-size: 1rem; line-height: 1.4; }
+      .status-value small { display: block; font-weight: 400; color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+      @media (max-width: 820px) {
+        .status-grid { grid-template-columns: 1fr 1fr; }
+        .status-cell:nth-child(3) { border-left: none; padding-left: 0; }
+        .status-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 84px 0; }
+      section + section { border-top: 1px solid var(--line); }
+      .section-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 44px; }
+      .section-num {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--accent);
+      }
+      h2 {
+        font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800;
+        letter-spacing: -0.02em; line-height: 1.12; margin: 0; text-wrap: balance;
+      }
+      .section-intro { color: var(--muted); max-width: 64ch; margin: -24px 0 44px; }
+
+      /* ---------- À propos ---------- */
+      .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; }
+      .about-grid p { margin: 0 0 20px; }
+      .about-grid p:last-child { margin-bottom: 0; }
+      .about-quote {
+        font-family: "Newsreader", Georgia, serif; font-style: italic;
+        font-size: 1.45rem; line-height: 1.45; color: var(--ink);
+        border-top: 2px solid var(--accent); padding-top: 20px; margin: 0;
+      }
+      .about-quote small {
+        display: block; margin-top: 14px; font-family: "IBM Plex Mono", monospace;
+        font-style: normal; font-size: 0.78rem; color: var(--muted); line-height: 1.6;
+      }
+      @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+      /* ---------- Projets ---------- */
+      .project { border-top: 1px solid var(--line-strong); }
+      .project:last-child { border-bottom: 1px solid var(--line-strong); }
+      .project-head {
+        width: 100%; background: none; border: none; color: inherit; text-align: left;
+        display: grid; grid-template-columns: 52px 1fr auto; align-items: baseline;
+        gap: 16px; padding: 26px 4px;
+      }
+      .project-num { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--faint); }
+      .project-title { font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+      .project-kind { display: block; font-size: 0.92rem; font-weight: 400; color: var(--muted); margin-top: 4px; letter-spacing: 0; }
+      .project-toggle {
+        font-family: "IBM Plex Mono", monospace; font-size: 1.3rem; color: var(--accent);
+        transition: transform 0.25s ease; line-height: 1; align-self: center;
+      }
+      .project.open .project-toggle { transform: rotate(45deg); }
+      .project-head:hover .project-title { color: var(--accent); }
+      .project-body { display: none; padding: 0 4px 34px 68px; }
+      .project.open .project-body { display: block; }
+      .project-body p { margin: 0 0 18px; max-width: 68ch; color: var(--muted); }
+      .project-body p strong { color: var(--ink); font-weight: 600; }
+      .project-facts { list-style: none; margin: 0 0 22px; padding: 0; max-width: 68ch; }
+      .project-facts li {
+        padding: 9px 0 9px 22px; position: relative; border-top: 1px solid var(--line);
+        font-size: 0.98rem;
+      }
+      .project-facts li::before {
+        content: ""; position: absolute; left: 2px; top: 1.05em;
+        width: 7px; height: 7px; background: var(--accent);
+      }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+      .tag {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.76rem;
+        border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px;
+        color: var(--muted);
+      }
+      .project-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 16px; }
+      .project-links a {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; font-weight: 500;
+        color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent);
+        text-underline-offset: 4px; padding: 6px 0; min-height: 36px;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .project-links a:hover { color: var(--accent); }
+      .project-links a span { color: var(--accent); }
+      @media (max-width: 640px) {
+        .project-head { grid-template-columns: 34px 1fr auto; gap: 10px; padding: 22px 2px; }
+        .project-body { padding-left: 44px; }
+      }
+
+      /* ---------- Compétences ---------- */
+      .skills { border-top: 1px solid var(--line-strong); }
+      .skill-row {
+        display: grid; grid-template-columns: 280px 1fr; gap: 24px;
+        padding: 26px 4px; border-bottom: 1px solid var(--line);
+      }
+      .skill-row h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+      .skill-row h3 small {
+        display: block; font-family: "IBM Plex Mono", monospace; font-weight: 400;
+        font-size: 0.75rem; color: var(--faint); margin-top: 5px; letter-spacing: 0.04em;
+      }
+      .skill-items { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; align-content: flex-start; }
+      .skill-items li {
+        background: var(--panel); border-radius: 6px; padding: 6px 13px;
+        font-size: 0.94rem; font-weight: 500;
+      }
+      .skill-items li em { font-style: normal; color: var(--accent); font-size: 0.85em; }
+      @media (max-width: 720px) { .skill-row { grid-template-columns: 1fr; gap: 14px; } }
+
+      /* ---------- Parcours ---------- */
+      .timeline { border-top: 1px solid var(--line-strong); }
+      .tl-row {
+        display: grid; grid-template-columns: 200px 1fr; gap: 24px;
+        padding: 26px 4px; border-bottom: 1px solid var(--line);
+      }
+      .tl-when { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--muted); padding-top: 3px; }
+      .tl-what h3 { margin: 0 0 6px; font-size: 1.12rem; font-weight: 700; }
+      .tl-what p { margin: 0; color: var(--muted); max-width: 64ch; font-size: 0.98rem; }
+      @media (max-width: 720px) { .tl-row { grid-template-columns: 1fr; gap: 6px; } }
+
+      /* ---------- Recherche ---------- */
+      .search-block {
+        background: var(--accent-soft); border: 1px solid var(--line);
+        border-radius: 14px; padding: 40px;
+      }
+      .search-block h2 { margin-bottom: 14px; }
+      .search-block > p { color: var(--muted); max-width: 64ch; margin: 0 0 30px; }
+      .search-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+      .search-item .status-label { color: var(--accent); }
+      .search-item p { margin: 0; font-weight: 600; line-height: 1.5; }
+      .search-item p small { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; margin-top: 3px; }
+      @media (max-width: 820px) {
+        .search-block { padding: 28px 24px; }
+        .search-grid { grid-template-columns: 1fr; gap: 20px; }
+      }
+
+      /* ---------- Contact ---------- */
+      .contact { padding-bottom: 40px; }
+      .contact h2 { font-size: clamp(2rem, 5vw, 3.2rem); max-width: 18ch; margin-bottom: 20px; }
+      .contact p { color: var(--muted); max-width: 58ch; margin: 0 0 36px; }
+      .contact-mail {
+        display: inline-block; font-size: clamp(1.25rem, 3.6vw, 2rem); font-weight: 800;
+        letter-spacing: -0.015em; text-decoration: none; word-break: break-all;
+        border-bottom: 3px solid var(--accent); padding-bottom: 4px; min-height: 44px;
+      }
+      .contact-mail:hover { color: var(--accent); }
+      .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; align-items: center; }
+      .copy-btn {
+        background: none; border: 1px solid var(--line-strong); color: var(--ink);
+        border-radius: 999px; padding: 11px 20px; font-weight: 600; font-size: 0.95rem; min-height: 44px;
+      }
+      .copy-btn:hover { border-color: var(--ink); }
+      .copy-feedback { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--accent); }
+
+      footer { border-top: 1px solid var(--line); }
+      .footer-inner {
+        padding-top: 28px; padding-bottom: 36px;
+        display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--faint);
+      }
+      footer a { color: var(--muted); text-decoration: none; padding: 6px 0; }
+      footer a:hover { color: var(--accent); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .project-toggle { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="nav-name" href="#top">Wilfried Guele<span>.</span></a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#projets" data-nav="projets">Projets</a>
+          <a href="#competences" data-nav="competences">Compétences</a>
+          <a href="#parcours" data-nav="parcours">Parcours</a>
+          <a href="#recherche" data-nav="recherche">Alternance</a>
+        </nav>
+        <a class="nav-cta" href="#contact">Me contacter</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="wrap hero-inner">
+          <div class="hero-meta">
+            <span>wilfriedguele.fr</span>
+            <span class="dot">/</span>
+            <span>Basé en Île-de-France</span>
+            <span class="dot">/</span>
+            <span class="availability">Disponible immédiatement</span>
+          </div>
+          <h1>La sécurité se joue <span class="serif-it">dans le pipeline,</span> pas après.</h1>
+          <p class="hero-sub">
+            Je suis <strong>Wilfried Guele</strong>, étudiant en <strong>M1 cybersécurité à Sup de Vinci Paris</strong>.
+            Je construis des pipelines CI/CD qui testent, scannent et bloquent ce qui doit l'être avant la mise en production :
+            analyse de code, détection de secrets, conteneurs, infrastructure en code. Le tout sur des projets réels, dont un qui a tourné en production.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#projets">Voir les projets</a>
+            <a class="btn btn-ghost" href="https://github.com/wlfrd18" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/wilfried-guele-5a456a190/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <div class="status-grid">
+            <div class="status-cell">
+              <div class="status-label">Recherche</div>
+              <div class="status-value">Alternance 24 mois<small>DevSecOps ou cybersécurité, dans toute la France</small></div>
+            </div>
+            <div class="status-cell">
+              <div class="status-label">Rythme</div>
+              <div class="status-value">3 sem. / 1 sem.<small>Trois semaines en entreprise, une à l'école</small></div>
+            </div>
+            <div class="status-cell">
+              <div class="status-label">Formation</div>
+              <div class="status-value">M1 cybersécurité<small>Sup de Vinci Paris</small></div>
+            </div>
+            <div class="status-cell">
+              <div class="status-label">Diplôme</div>
+              <div class="status-value">Septembre 2028<small>Anglais B2</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- À propos -->
+      <section id="apropos">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-num">01</span>
+            <h2>D'où je viens, et pourquoi la sécurité</h2>
+          </div>
+          <div class="about-grid">
+            <div class="reveal">
+              <p>
+                J'ai commencé par le génie civil. On y apprend une chose qui ne m'a jamais quitté : un ouvrage tient
+                parce qu'on a pensé aux contraintes avant de couler le béton, pas après. C'est exactement le réflexe
+                que j'applique aujourd'hui aux systèmes : concevoir pour que les erreurs soient détectées tôt, là où
+                elles coûtent le moins cher.
+              </p>
+              <p>
+                Depuis janvier 2025, j'enseigne aussi les mathématiques chez Acadomia. Expliquer clairement un raisonnement,
+                repérer où un élève bloque, reformuler sans simplifier à outrance : ce sont des compétences que je retrouve
+                tous les jours quand il faut documenter un pipeline ou présenter un rapport d'incident à quelqu'un qui
+                n'est pas technicien.
+              </p>
+              <p>
+                En M1 cybersécurité à Sup de Vinci, je me suis orienté vers le DevSecOps parce que c'est là que la
+                sécurité devient concrète : dans les outils que les équipes utilisent déjà, au moment où le code est écrit.
+                Mes projets ci-dessous sont ma façon de le prouver, un par un.
+              </p>
+            </div>
+            <blockquote class="about-quote reveal">
+              « Un pipeline qui laisse passer un secret en clair, c'est une fissure qu'on a vue et qu'on a laissée. »
+              <small>Ma règle de travail : automatiser les contrôles, garder l'humain pour les décisions.</small>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projets -->
+      <section id="projets">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-num">02</span>
+            <h2>Projets</h2>
+          </div>
+          <p class="section-intro reveal">
+            Sept projets, du code livré en production au lab de détection. Cliquez sur chacun pour le détail de ce qui a été fait,
+            et avec quoi.
+          </p>
+
+          <div class="project open reveal">
+            <button class="project-head" aria-expanded="true">
+              <span class="project-num">01</span>
+              <span class="project-title">Suivi-Cours
+                <span class="project-kind">Application livrée en production, pipeline GitLab CI/CD sécurisé</span>
+              </span>
+              <span class="project-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="project-body">
+              <p>
+                Mon projet le plus abouti : une application de suivi de cours qui a <strong>réellement tourné en production</strong>,
+                livrée par un pipeline GitLab CI/CD que j'ai conçu pour qu'aucune étape de contrôle ne soit optionnelle.
+                Chaque merge passe les tests et les scans avant de pouvoir partir en production.
+                L'hébergement est en pause pour le moment, le serveur n'ayant pas été renouvelé.
+              </p>
+              <ul class="project-facts">
+                <li>52 tests automatisés exécutés à chaque passage du pipeline</li>
+                <li>Contrôles de sécurité intégrés au pipeline GitLab, pas ajoutés après coup</li>
+                <li>Déploiement continu vers l'environnement de production, hébergement actuellement en pause</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">GitLab CI/CD</span>
+                <span class="tag">Tests automatisés</span>
+                <span class="tag">Production</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project reveal">
+            <button class="project-head" aria-expanded="false">
+              <span class="project-num">02</span>
+              <span class="project-title">Bagage Voyage
+                <span class="project-kind">Mission freelance : audit de code et de l'historique Git</span>
+              </span>
+              <span class="project-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="project-body">
+              <p>
+                Une mission freelance d'audit : passer le code et <strong>tout l'historique Git</strong> au crible,
+                parce qu'un secret commité il y a six mois reste un secret exposé, même s'il a disparu du code actuel.
+                J'ai ensuite mis en place les garde-fous pour que ça ne se reproduise pas.
+              </p>
+              <ul class="project-facts">
+                <li>Audit du code source et de l'historique complet du dépôt</li>
+                <li>Détection de secrets avec Gitleaks</li>
+                <li>Analyse statique avec Semgrep et CodeQL, intégrée dans GitHub Actions</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Gitleaks</span>
+                <span class="tag">Semgrep</span>
+                <span class="tag">CodeQL</span>
+                <span class="tag">GitHub Actions</span>
+                <span class="tag">Audit</span>
+              </div>
+              <div class="project-links">
+                <a href="https://bagagevoyage.com" target="_blank" rel="noopener">Site du client · bagagevoyage.com <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project reveal">
+            <button class="project-head" aria-expanded="false">
+              <span class="project-num">03</span>
+              <span class="project-title">Mini-SOC as Code
+                <span class="project-kind">Lab de détection sous Wazuh, cartographié MITRE ATT&amp;CK</span>
+              </span>
+              <span class="project-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="project-body">
+              <p>
+                Un mini centre d'opérations de sécurité monté comme du code : déploiement reproductible, règles de
+                détection versionnées, et des scénarios d'attaque joués pour vérifier que les alertes remontent vraiment.
+                Chaque incident simulé a donné lieu à un rapport écrit, comme en conditions réelles.
+              </p>
+              <ul class="project-facts">
+                <li>Plateforme Wazuh déployée et configurée en code</li>
+                <li>Détections rattachées aux techniques du référentiel MITRE ATT&amp;CK</li>
+                <li>11 rapports d'incidents rédigés à partir des scénarios joués</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Wazuh</span>
+                <span class="tag">MITRE ATT&amp;CK</span>
+                <span class="tag">SOC</span>
+                <span class="tag">Rapports d'incidents</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/wlfrd18/mini-soc-as-code" target="_blank" rel="noopener">GitHub · mini-soc-as-code <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project reveal">
+            <button class="project-head" aria-expanded="false">
+              <span class="project-num">04</span>
+              <span class="project-title">livredor-ci
+                <span class="project-kind">Application déployée sur Kubernetes, livrée en continu</span>
+              </span>
+              <span class="project-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="project-body">
+              <p>
+                Un livre d'or, volontairement simple côté fonctionnel, pour me concentrer sur ce qui m'intéressait :
+                <strong>la chaîne complète de livraison sur Kubernetes</strong>, de la construction de l'image au
+                déploiement dans le cluster, en passant par les contrôles du pipeline.
+              </p>
+              <ul class="project-facts">
+                <li>Déploiement et exposition de l'application sur Kubernetes</li>
+                <li>Pipeline d'intégration et de livraison continue de bout en bout</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Kubernetes</span>
+                <span class="tag">CI/CD</span>
+                <span class="tag">Conteneurs</span>
+              </div>
+              <div class="project-links">
+                <a href="https://gitlab.com/wlfrd18/livredor-ci" target="_blank" rel="noopener">GitLab · livredor-ci <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project reveal">
+            <button class="project-head" aria-expanded="false">
+              <span class="project-num">05</span>
+              <span class="project-title">Rebois-Connect-V2
+                <span class="project-kind">Plateforme SaaS de reforestation, pipeline DevSecOps GitHub Actions</span>
+              </span>
+              <span class="project-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="project-body">
+              <p>
+                Une plateforme SaaS dédiée à la reforestation, dont j'ai construit la chaîne de livraison :
+                un pipeline DevSecOps sous GitHub Actions où les contrôles font partie du chemin normal du code,
+                pas d'une étape qu'on fait quand on a le temps.
+              </p>
+              <ul class="project-facts">
+                <li>Tests automatisés exécutés dans le pipeline GitHub Actions</li>
+                <li>Analyse de code et scan des dépendances intégrés avant livraison</li>
+                <li>Déploiement automatisé depuis le pipeline</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">GitHub Actions</span>
+                <span class="tag">DevSecOps</span>
+                <span class="tag">Scan de dépendances</span>
+                <span class="tag">SaaS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/wlfrd18/rebois-connect-v2" target="_blank" rel="noopener">GitHub · rebois-connect-v2 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project reveal">
+            <button class="project-head" aria-expanded="false">
+              <span class="project-num">06</span>
+              <span class="project-title">Infrastructure Terraform
+                <span class="project-kind">Provisionnement d'infrastructure en code, reproductible</span>
+              </span>
+              <span class="project-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="project-body">
+              <p>
+                Décrire l'infrastructure dans des fichiers versionnés plutôt que de cliquer dans une console :
+                on peut relire, comparer, revenir en arrière, et reconstruire un environnement à l'identique.
+                C'est aussi là que la sécurité se joue, dans les règles d'accès qu'on déclare explicitement.
+              </p>
+              <ul class="project-facts">
+                <li>Ressources déclarées et versionnées avec Terraform</li>
+                <li>Environnements reproductibles, revus comme du code</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Terraform</span>
+                <span class="tag">Infrastructure as Code</span>
+                <span class="tag">Cloud</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project reveal">
+            <button class="project-head" aria-expanded="false">
+              <span class="project-num">07</span>
+              <span class="project-title">PKI Windows Server
+                <span class="project-kind">Lab VirtualBox sur mon PC personnel : autorité de certification et certificats</span>
+              </span>
+              <span class="project-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="project-body">
+              <p>
+                Mise en place d'une infrastructure à clés publiques sous Windows Server, dans un lab VirtualBox
+                sur mon PC personnel : autorité de certification, émission et révocation de certificats, et
+                compréhension concrète de la chaîne de confiance sur laquelle HTTPS et les signatures reposent.
+              </p>
+              <ul class="project-facts">
+                <li>Déploiement d'une autorité de certification Windows Server en machine virtuelle</li>
+                <li>Cycle de vie des certificats : demande, émission, révocation</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Windows Server</span>
+                <span class="tag">PKI</span>
+                <span class="tag">Certificats</span>
+                <span class="tag">VirtualBox</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compétences -->
+      <section id="competences">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-num">03</span>
+            <h2>Compétences</h2>
+          </div>
+          <p class="section-intro reveal">
+            Ce que j'utilise réellement dans les projets ci-dessus, sans liste décorative.
+          </p>
+          <div class="skills">
+            <div class="skill-row reveal">
+              <h3>CI/CD et DevSecOps<small>le cœur de mon profil</small></h3>
+              <ul class="skill-items">
+                <li>GitLab CI/CD</li>
+                <li>GitHub Actions</li>
+                <li>Gitleaks</li>
+                <li>Semgrep</li>
+                <li>CodeQL</li>
+                <li>Git</li>
+                <li>Tests automatisés</li>
+              </ul>
+            </div>
+            <div class="skill-row reveal">
+              <h3>Cloud et infrastructure<small>déclarer plutôt que cliquer</small></h3>
+              <ul class="skill-items">
+                <li>Kubernetes</li>
+                <li>Terraform</li>
+                <li>Conteneurs</li>
+                <li>AWS <em>(certification SAA en préparation)</em></li>
+              </ul>
+            </div>
+            <div class="skill-row reveal">
+              <h3>Sécurité et détection<small>côté SOC</small></h3>
+              <ul class="skill-items">
+                <li>Wazuh</li>
+                <li>MITRE ATT&amp;CK</li>
+                <li>Audit de code et d'historique Git</li>
+                <li>Rapports d'incidents</li>
+                <li>CompTIA Security+ <em>(prévu juillet 2027)</em></li>
+              </ul>
+            </div>
+            <div class="skill-row reveal">
+              <h3>Systèmes<small>les fondations</small></h3>
+              <ul class="skill-items">
+                <li>Windows Server</li>
+                <li>PKI et certificats</li>
+                <li>Anglais B2</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Parcours -->
+      <section id="parcours">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-num">04</span>
+            <h2>Parcours</h2>
+          </div>
+          <div class="timeline">
+            <div class="tl-row reveal">
+              <div class="tl-when">Aujourd'hui</div>
+              <div class="tl-what">
+                <h3>M1 cybersécurité, Sup de Vinci Paris</h3>
+                <p>Formation en cours, orientée DevSecOps et sécurité des systèmes. Diplôme prévu en septembre 2028.</p>
+              </div>
+            </div>
+            <div class="tl-row reveal">
+              <div class="tl-when">Depuis janv. 2025</div>
+              <div class="tl-what">
+                <h3>Professeur de mathématiques, Acadomia</h3>
+                <p>Accompagnement d'élèves en parallèle de mes études. Pédagogie, rigueur et communication claire, au quotidien.</p>
+              </div>
+            </div>
+            <div class="tl-row reveal">
+              <div class="tl-when">En parallèle</div>
+              <div class="tl-what">
+                <h3>Projets et mission freelance</h3>
+                <p>Suivi-Cours livré en production, audit sécurité pour Bagage Voyage, lab Mini-SOC sous Wazuh. C'est là que j'ai appris le métier, en le pratiquant.</p>
+              </div>
+            </div>
+            <div class="tl-row reveal">
+              <div class="tl-when">Avant</div>
+              <div class="tl-what">
+                <h3>Ingénieur génie civil</h3>
+                <p>Premier métier, première école de rigueur : dimensionner, vérifier, documenter. Le réflexe est resté, le terrain a changé.</p>
+              </div>
+            </div>
+            <div class="tl-row reveal">
+              <div class="tl-when">En préparation</div>
+              <div class="tl-what">
+                <h3>Certifications</h3>
+                <p>AWS Solutions Architect Associate en préparation. CompTIA Security+ prévu en juillet 2027.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recherche -->
+      <section id="recherche">
+        <div class="wrap">
+          <div class="search-block reveal">
+            <h2>Ce que je cherche</h2>
+            <p>
+              Une alternance de 24 mois en DevSecOps ou en cybersécurité, dans toute la France, où je peux prendre
+              en charge des sujets concrets : sécuriser un pipeline, automatiser des contrôles, aider une équipe
+              à livrer sans exposer ses secrets. Je suis basé en Île-de-France et disponible immédiatement.
+            </p>
+            <div class="search-grid">
+              <div class="search-item">
+                <div class="status-label">Contrat</div>
+                <p>Alternance, 24 mois<small>Convention fournie par Sup de Vinci</small></p>
+              </div>
+              <div class="search-item">
+                <div class="status-label">Rythme</div>
+                <p>3 semaines / 1 semaine<small>Trois semaines en entreprise, une semaine à l'école</small></p>
+              </div>
+              <div class="search-item">
+                <div class="status-label">Zone</div>
+                <p>Toute la France<small>Basé en Île-de-France</small></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="contact">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-num">05</span>
+            <h2>Parlons de votre pipeline, ou du poste.</h2>
+          </div>
+          <p class="reveal">
+            Le plus simple reste l'e-mail. Je réponds vite, et je peux vous montrer le code de mes projets
+            en entretien plutôt que d'en parler dans le vide.
+          </p>
+          <a class="contact-mail reveal" href="mailto:wilfriedpanol@gmail.com">wilfriedpanol@gmail.com</a>
+          <div class="contact-actions reveal">
+            <button class="copy-btn" id="copyMail" type="button">Copier l'adresse</button>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/wilfried-guele-5a456a190/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/wlfrd18" target="_blank" rel="noopener">GitHub</a>
+            <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>Wilfried Guele, wilfriedguele.fr</span>
+        <span>M1 cybersécurité, Sup de Vinci Paris</span>
+        <span>Basé en Île-de-France</span>
+      </div>
+    </footer>
+
+    <script>
+      // Accordéon projets : un seul ouvert à la fois
+      var projects = document.querySelectorAll(".project");
+      projects.forEach(function (project) {
+        var head = project.querySelector(".project-head");
+        head.addEventListener("click", function () {
+          var wasOpen = project.classList.contains("open");
+          projects.forEach(function (p) {
+            p.classList.remove("open");
+            p.querySelector(".project-head").setAttribute("aria-expanded", "false");
+          });
+          if (!wasOpen) {
+            project.classList.add("open");
+            head.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      // Lien de navigation actif selon la section visible
+      var navLinks = document.querySelectorAll("[data-nav]");
+      if ("IntersectionObserver" in window) {
+        var navObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              navLinks.forEach(function (link) {
+                link.classList.toggle("active", link.getAttribute("data-nav") === entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: "-30% 0px -60% 0px" });
+        ["projets", "competences", "parcours", "recherche"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) navObs.observe(el);
+        });
+      }
+
+      // Copie de l'adresse e-mail
+      var copyBtn = document.getElementById("copyMail");
+      var feedback = document.getElementById("copyFeedback");
+      copyBtn.addEventListener("click", function () {
+        var email = "wilfriedpanol@gmail.com";
+        function done() {
+          feedback.textContent = "Adresse copiée.";
+          setTimeout(function () { feedback.textContent = ""; }, 3000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(done, function () {
+            feedback.textContent = email;
+          });
+        } else {
+          feedback.textContent = email;
+        }
+      });
+    </script>
+  </body>
+</html>
